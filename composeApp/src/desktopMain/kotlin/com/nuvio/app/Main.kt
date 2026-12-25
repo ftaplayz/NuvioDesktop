@@ -52,6 +52,7 @@ import com.nuvio.app.features.player.desktop.registerDesktopAppFullscreenToggle
 import com.nuvio.app.features.player.desktop.trackMaximizedBoundsForCurrentScreen
 import com.nuvio.app.features.profiles.ProfileRepository
 import com.nuvio.app.features.settings.AppIconRepository
+import com.nuvio.app.features.player.desktop.Anime4kDesktop
 import com.nuvio.app.features.settings.DesktopTraySettings
 import com.nuvio.app.features.settings.LocalAppIconPreview
 import com.nuvio.app.features.settings.WindowsAppShortcutIconUpdater
@@ -94,6 +95,7 @@ fun main(args: Array<String>) {
     ProfileRepository.loadCachedProfiles()
     AppIconRepository.ensureLoaded()
     AutoSyncPreferencesDesktop.initialize()
+    Anime4kDesktop.initialize()
     DiscordPresenceManager.start()
 
     application {

@@ -1,0 +1,11 @@
+<resources>
+    <string name="settings_playback_anime4k_section">Anime4K</string>
+    <string name="settings_playback_anime4k_preset">Anime4K preset</string>
+    <string name="settings_playback_anime4k_preset_desc">Default shader quality preset for anime upscaling on Windows</string>
+    <string name="settings_playback_anime4k_off">Off</string>
+    <string name="settings_playback_anime4k_low">Low</string>
+    <string name="settings_playback_anime4k_high">High</string>
+    <string name="settings_playback_anime4k_off_desc">Disable Anime4K GLSL shaders by default</string>
+    <string name="settings_playback_anime4k_low_desc">Fast shaders optimized for lower-end GPUs</string>
+    <string name="settings_playback_anime4k_high_desc">HQ shaders optimized for higher-end GPUs</string>
+</resources>

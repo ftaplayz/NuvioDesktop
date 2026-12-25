@@ -456,6 +456,7 @@ internal class NativePlayerController(
                             setNowPlayingMetadata(currentNowPlayingTitle, currentNowPlayingSubtitle, currentArtworkUrl)
                         }
                         applyPendingSubtitleSettings()
+                        Anime4kDesktop.applyToHandle(created)
                     }
                 }.onFailure { error ->
                     log.w(error) { "attach failed source=${pending.sourceUrl.toPlaybackLogKey()}" }
@@ -547,6 +548,7 @@ internal class NativePlayerController(
             state = stateWithVolume.nativeControlsStructureKey(),
             isFullscreen = isFullscreen,
             isInPip = DesktopPlayerPictureInPicture.isEnabled,
+            anime4kRevision = Anime4kDesktop.controlsRevision(),
         )
         if (structureKey == lastSentControlsStructureKey) return
         lastSentControlsStructureKey = structureKey
@@ -693,6 +695,11 @@ internal class NativePlayerController(
             "setPlaybackSpeed" -> {
                 if (onEvent(type, value)) return
                 setPlaybackSpeed(value.toFloat())
+            }
+            "setAnime4kMode" -> {
+                Anime4kDesktop.setMode(handle, value.toInt())
+                lastSentControlsStructureKey = null
+                updateControls(controlsState)
             }
             else -> {
                 val eventHandled = onEvent(type, value)
@@ -1516,6 +1523,7 @@ private data class NativeControlsStructureKey(
     val state: PlayerControlsState,
     val isFullscreen: Boolean,
     val isInPip: Boolean,
+    val anime4kRevision: Int,
 )
 
 private fun PlayerControlsState.toControlsJson(isFullscreen: Boolean, onImageReady: () -> Unit): String =
@@ -1988,6 +1996,8 @@ private fun PlayerControlsState.toControlsJson(isFullscreen: Boolean, onImageRea
         }
         append(",\"party\":")
         append(partyJson.encodeToString(PlayerControlPartyState.serializer(), party.withWebviewImages(onImageReady)))
+        append(',')
+        Anime4kDesktop.appendControlsJson(this)
         append('}')
     }
 

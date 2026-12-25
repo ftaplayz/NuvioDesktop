@@ -1066,6 +1066,7 @@ const modalByName = {
   audio: audioModal,
   subtitles: subtitleModal,
   speed: speedModal,
+  anime4k: document.getElementById("anime4kModal"),
   sources: sourceModal,
   episodes: episodesModal,
   chapters: chaptersModal,
@@ -2497,6 +2498,7 @@ const renderActiveModal = (modalOpened = false) => {
   if (activeModal === "audio") renderAudioTrackList();
   if (activeModal === "subtitles") renderSubtitleModal();
   if (activeModal === "speed") renderSpeedOptionList();
+  if (activeModal === "anime4k" && typeof window.renderAnime4kModal === "function") window.renderAnime4kModal();
   if (activeModal === "sources") renderSourceModal(modalOpened);
   if (activeModal === "episodes") renderEpisodesModal(modalOpened);
   if (activeModal === "chapters") renderChaptersModal(modalOpened);
@@ -2907,6 +2909,7 @@ const renderChrome = () => {
     renderNativePlaybackPrompts();
   }
   renderPartyChrome();
+  if (typeof window.syncAnime4kChrome === "function") window.syncAnime4kChrome();
   syncChromeAutoHideTimer(showOpening);
 };
 
@@ -3274,6 +3277,10 @@ document.querySelectorAll("[data-command]").forEach(button => {
     }
     if (command === "speed") {
       openPlayerModal("speed");
+      return;
+    }
+    if (command === "anime4k") {
+      openPlayerModal("anime4k");
       return;
     }
     if (command === "sources") {

@@ -1318,6 +1318,14 @@ public:
         mpvApi().setProperty(mpv, "sub-delay", MPV_FORMAT_DOUBLE, &delaySeconds);
     }
 
+    void setGlslShaders(const std::string &shaders) {
+        if (shaders.empty()) {
+            command({"change-list", "glsl-shaders", "clr", ""});
+        } else {
+            command({"change-list", "glsl-shaders", "set", shaders});
+        }
+    }
+
     void applySubtitleAppearance(
         const std::string &font,
         const std::string &fontsDir,
@@ -3206,6 +3214,12 @@ extern "C" JNIEXPORT void JNICALL
 Java_com_nuvio_app_features_player_desktop_NativePlayerBridge_setSubtitleDelayMs(JNIEnv *, jobject, jlong handle, jint delayMs) {
     auto player = playerFromHandle(handle);
     if (player) player->setSubtitleDelayMs(delayMs);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_nuvio_app_features_player_desktop_NativePlayerBridge_setGlslShaders(JNIEnv *env, jobject, jlong handle, jstring shaders) {
+    auto player = playerFromHandle(handle);
+    if (player) player->setGlslShaders(jstringToUtf8(env, shaders));
 }
 
 extern "C" JNIEXPORT void JNICALL

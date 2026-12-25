@@ -127,6 +127,7 @@ internal object NativePlayerBridge {
 
     external fun setSubtitleVisible(handle: Long, visible: Boolean)
     external fun setSubtitleDelayMs(handle: Long, delayMs: Int)
+    external fun setGlslShaders(handle: Long, shaders: String)
     external fun applySubtitleStyle(
         handle: Long,
         textColor: String,
@@ -327,6 +328,8 @@ internal object NativePlayerBridge {
             "controls.js" to readResourceBytes("/player-ui/controls.js"),
             "party.css" to readResourceBytes("/player-ui/party.css"),
             "party.js" to readResourceBytes("/player-ui/party.js"),
+            "anime4k.css" to readResourceBytes("/player-ui/anime4k.css"),
+            "anime4k.js" to readResourceBytes("/player-ui/anime4k.js"),
             "loading-indicator.js" to readResourceBytes("/player-ui/loading-indicator.js"),
             "fonts/jetbrains_sans_regular.ttf" to readResourceBytes(
                 "/composeResources/nuvio.composeapp.generated.resources/font/jetbrains_sans_regular.ttf",
